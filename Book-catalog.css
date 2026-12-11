@@ -1,0 +1,78 @@
+/* Shop / catalog — shared look comes from theme.css */
+
+body > h1 {
+  max-width: var(--page);
+  margin: 56px auto 6px;
+  padding: 0 24px;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+}
+.page-sub {
+  max-width: var(--page);
+  margin: 0 auto 32px;
+  padding: 0 24px;
+  color: var(--muted);
+}
+
+main {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+#search-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 56px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+#search {
+  flex: 1 1 280px;
+  padding-left: 42px;
+  background: #fff url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6963' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>") 14px center / 18px no-repeat;
+}
+#category { flex: 0 1 220px; cursor: pointer; }
+
+/* grid of shelves */
+#books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 56px 28px;
+}
+
+.card { display: block; }
+.card .cover-frame { margin: 0 9%; }
+.card .container { padding: 20px 2px 0; }
+
+.card h4 {
+  font-size: 1.2rem;
+  line-height: 1.25;
+  unicode-bidi: plaintext;
+  text-align: left;
+}
+.card h4 b { font-weight: 600; }
+.card .author {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  unicode-bidi: plaintext;
+  text-align: left;
+}
+.card .price {
+  margin: 8px 0 14px;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--oxblood);
+}
+.card .actions { display: flex; gap: 8px; }
+.card .add-to-cart { flex: 1; padding: 11px 12px; }
+.card .details { padding: 11px 14px; }
+
+#no-results { padding: 48px 0; }
+
+@media (max-width: 520px) {
+  #books { grid-template-columns: repeat(2, 1fr); gap: 44px 16px; }
+  .card .actions { flex-direction: column; }
+}

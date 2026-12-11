@@ -1,0 +1,44 @@
+/* Book details — shared look comes from theme.css */
+
+.book {
+  max-width: 1000px;
+  margin: 72px auto 0;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.book-cover .cover-frame { box-shadow: 0 1px 1px rgba(0,0,0,.3), 0 28px 36px -14px rgba(0,0,0,.55); }
+.book-cover .cover-frame { margin: 0 8%; }
+.book-cover.shelf::after { margin: 0 -20px; }
+
+.book-info { display: flex; flex-direction: column; padding-top: 8px; }
+.book-info h1 { order: 1; font-size: clamp(2rem, 4vw, 3rem); unicode-bidi: plaintext; text-align: left; }
+#book-author { order: 2; margin-top: 8px; font-size: 1.1rem; color: var(--muted); unicode-bidi: plaintext; text-align: left; }
+#book-price {
+  order: 3;
+  margin-top: 20px;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--oxblood);
+}
+#book-description {
+  order: 4;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  max-width: 62ch;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  text-align: start;
+}
+.book-buttons { order: 5; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.book-buttons button { padding: 14px 28px; font-size: 1rem; }
+
+@media (max-width: 760px) {
+  .book { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
+  .book-cover { max-width: 280px; margin: 0 auto; width: 100%; }
+}

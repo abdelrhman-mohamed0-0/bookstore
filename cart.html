@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2349111c"><path d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z"/></svg>'
+    />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="cart.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <p class="logo">Book Store</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Book-Catalog.html">Shop</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="my-orders.html">My Orders</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><a href="../admin/index.html">Admin</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="cart">
+      <div class="cart-left">
+        <div class="table-header">
+          <span class="prod">Product</span>
+          <span class="price">Price</span>
+          <span class="qty">Quantity</span>
+          <span class="total">Total</span>
+        </div>
+
+        <hr />
+        <div id="cart-items"></div>
+        <div class="cart-footer-extras">
+          <div class="payment-methods">
+            <div class="pay-placeholder">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"
+                />
+              </svg>
+              Visa
+            </div>
+            <div class="pay-placeholder">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"
+                />
+              </svg>
+              Cash
+            </div>
+          </div>
+          <div class="shipping-banner">Free shipping on the first 3 orders</div>
+        </div>
+      </div>
+
+      <aside class="cart-right">
+        <div class="summary-box">
+          <h2>Order summary</h2>
+
+          <div class="summary-line">
+            <span id="subtotal-label">Subtotal (1 item)</span>
+            <span id="subtotal-value">$1</span>
+          </div>
+
+          <div class="summary-line" id="discount-line" style="display: none">
+            <span id="discount-label">Discount</span>
+            <span id="discount-value">-$0.00</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Shipping</span>
+            <span class="shipping-free">Free</span>
+          </div>
+
+          <div class="summary-line total-line">
+            <span>Total</span>
+            <span class="grand-total" id="grand-total">$1</span>
+          </div>
+
+          <div class="coupon-box">
+            <label for="coupon">Have a discount code?</label>
+            <div class="coupon-row">
+              <input id="coupon" type="text" placeholder="Enter code here" />
+              <button type="button" class="apply-btn">Apply</button>
+            </div>
+            <p class="coupon-note" id="coupon-msg"></p>
+          </div>
+
+          <a href="checkout.html" class="checkout-btn">Proceed to checkout</a>
+          <a href="Book-Catalog.html" target="_self" class="continue-btn"
+            >Continue shopping</a
+          >
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="#">Home</a>
+        <a href="Book-Catalog.html">Shop</a>
+        <a href="cart.html">Cart</a>
+        <a href="#">Profile</a>
+      </div>
+
+      <div>
+        <h3>Contact us</h3>
+        <p class="Email">book_store@gmail.com</p>
+        <p class="ads">book_store street</p>
+      </div>
+
+      <div>
+        <h3>Follow US</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+      </div>
+
+      <p class="footer-credit">©Created by BookStoreTeam</p>
+    </footer>
+    <script src="../shared/store.js"></script>
+    <script src="nav.js"></script>
+    <script src="cart.js"></script>
+  </body>
+</html>

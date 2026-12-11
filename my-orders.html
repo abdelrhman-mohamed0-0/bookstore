@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders - Book Store</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="my-orders.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <p class="logo">Book Store</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Book-Catalog.html">Shop</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="my-orders.html">My Orders</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><a href="../admin/index.html">Admin</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="orders-page">
+      <section class="page-header">
+        <h1>My Orders</h1>
+        <p>Track your book purchases and view your order details.</p>
+      </section>
+
+      <!-- Orders will be added here by JavaScript -->
+      <section id="orders-list" class="orders-list"></section>
+    </main>
+
+    <!-- Simple Modal for Order Details -->
+    <div id="order-modal" class="modal">
+      <div class="modal-content">
+        <button
+          type="button"
+          id="close-modal"
+          class="close-btn"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+        <h2>Order Details</h2>
+
+        <div class="modal-book">
+          <img id="modal-image" src="" alt="Book cover" />
+          <div>
+            <h3 id="modal-book-name"></h3>
+            <p id="modal-author" class="modal-meta"></p>
+          </div>
+        </div>
+
+        <div class="modal-info">
+          <p><strong>Order ID:</strong> <span id="modal-order-id"></span></p>
+          <p><strong>Order Date:</strong> <span id="modal-date"></span></p>
+          <p><strong>Quantity:</strong> <span id="modal-qty"></span></p>
+          <p><strong>Items:</strong> <span id="modal-items"></span></p>
+          <p><strong>Voucher:</strong> <span id="modal-voucher"></span></p>
+          <p><strong>Status:</strong> <span id="modal-status"></span></p>
+          <p><strong>Total Price:</strong> <span id="modal-price"></span></p>
+          <p>
+            <strong>Payment Method:</strong> <span id="modal-payment"></span>
+          </p>
+          <p>
+            <strong>Shipping Address:</strong> <span id="modal-address"></span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="Book-Catalog.html">Shop</a>
+        <a href="cart.html">Cart</a>
+        <a href="my-orders.html">My Orders</a>
+      </div>
+
+      <div>
+        <h3>Contact Us</h3>
+        <p>book_store@gmail.com</p>
+        <p>book_store street</p>
+      </div>
+
+      <div>
+        <h3>Follow Us</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+      </div>
+
+      <p class="footer-credit">©Created by BookStoreTeam</p>
+    </footer>
+
+    <script src="../shared/store.js"></script>
+    <script src="nav.js"></script>
+    <script src="my-orders.js"></script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="checkout.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2349111c"><path d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z"/></svg>'
+    />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <p class="logo">Book Store</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Book-Catalog.html">Shop</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="my-orders.html">My Orders</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><a href="../admin/index.html">Admin</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="checkout_cont">
+      <h1>Checkout</h1>
+
+      <div class="checkout-sec" id="cartitem">
+        <h2>Order Items</h2>
+      </div>
+
+      <div class="checkout-sec" id="voucherbox">
+        <h2>Voucher code</h2>
+        <input type="text" id="voucher" placeholder="Enter discount code" />
+        <button type="button" id="applyvoucher">Apply</button>
+        <p class="total">Total after voucher: <span>60$</span></p>
+      </div>
+
+      <div class="checkout-sec" id="customer-info-box">
+        <h2>Customer information</h2>
+
+        <div class="form">
+          <label for="custname">Name</label>
+          <input type="text" id="custname" placeholder="Enter your name" />
+        </div>
+
+        <div class="form">
+          <label for="custphone">Phone number</label>
+          <input
+            type="tel"
+            id="custphone"
+            placeholder="Enter your phone number"
+          />
+        </div>
+
+        <div class="form">
+          <label for="custaddress">Address</label>
+          <input
+            type="text"
+            id="custaddress"
+            placeholder="Enter delivery address"
+          />
+        </div>
+      </div>
+
+      <div class="checkout-sec" id="summary">
+        <h2>Order summary</h2>
+
+        <p>Subtotal: <span id="subtotal-val">$0.00</span></p>
+        <p>Discount: <span id="discount-val">$0.00</span></p>
+        <p>Shipping: <span id="shipping-val">$0.00</span></p>
+        <p>Total: <span id="final-total-val">$0.00</span></p>
+
+        <div class="payment-box">
+          <p>Payment method</p>
+          <label>
+            <input type="radio" name="payment" value="Cash" checked /> Cash
+          </label>
+          <label>
+            <input type="radio" name="payment" value="Visa" /> Visa
+          </label>
+        </div>
+
+        <button type="button" onclick="placeorder()" id="place-order">
+          Place Order
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="Book-catalog.html">Shop</a>
+        <a href="cart.html">Cart</a>
+      </div>
+
+      <div>
+        <h3>Contact us</h3>
+        <p class="Email">book_store@gmail.com</p>
+        <p class="ads">book_store street</p>
+      </div>
+
+      <div>
+        <h3>Follow US</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+      </div>
+      <p class="footer-credit">©Created by BookStoreTeam</p>
+    </footer>
+
+    <script src="../shared/store.js"></script>
+    <script src="nav.js"></script>
+    <script src="checkout.js"></script>
+  </body>
+</html>
